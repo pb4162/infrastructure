@@ -11,11 +11,11 @@
 
 - meta: flush_handlers
 
-- name: "Enroll in crowdsec console under name: {{ crowdsec_console_name }}"
+- name: "Enroll in crowdsec console"
   ansible.builtin.shell: >-
     cscli console enroll
     {{ crowdsec_console_key | quote }}
-    --name {{ crowdsec_console_name | quote }}
+    --name {{ inventory_hostname | quote }}
     {% if crowdsec_enrollment_overwrite %}
     --overwrite
     {% endif %}
