@@ -1,10 +1,11 @@
 ---
+acme_home_group: "root"
 acme_certificates:
   - name: "{{ root_domain }}"
     alt_names:
       - "*.{{ root_domain }}"
     dns: dns_cf
-    reload_cmd: "rcctl reload nginx"
+    reload_cmd: "systemctl reload nginx"
     server: "letsencrypt"
-    renew_hook: "rcctl reload nginx"
+    renew_hook: "systemctl reload nginx"
     force: false
