@@ -1,13 +1,23 @@
 ---
-# renovate: datasource=github-releases depName=GoodiesHQ/headscale-admin
-headscale_ui_version: "v0.25.6"
+# renovate: datasource=docker depName=ghcr.io/juanfont/headscale
+headscale_version: 0.29.8
+# renovate: datasource=docker depName=ghcr.io/tale/headplane
+headscale_headplane_version: 0.8.2
 headscale_config:
   server_url: "https://vpn.{{ root_domain }}"
-  listen_addr: "127.0.0.1:8081"
+  listen_addr: "0.0.0.0:8080"
   dns:
     base_domain: "pb4162.local"
     override_local_dns: true
-  randomize_client_port: false
+  log:
+    level: warn
   policy:
     mode: file
     path: ""
+headscale_headplane_config:
+  server:
+    base_url: "https://web.vpn.{{ root_domain }}:443"
+    base_path: "/"
+  headscale:
+    public_url: "https://web.vpn.{{ root_domain }}"
+    url: http://headscale:8080

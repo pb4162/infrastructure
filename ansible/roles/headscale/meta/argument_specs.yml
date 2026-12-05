@@ -2,6 +2,9 @@
 argument_specs:
   main:
     options:
+      headscale_version:
+        type: "str"
+        required: true
       headscale_config:
         type: "dict"
         required: true
@@ -9,10 +12,13 @@ argument_specs:
         type: "dict"
         required: false
         default: {}
-      headscale_ui_version:
+      headscale_headplane_version:
         type: "str"
         required: true
-      headscale_ui_cleanup:
-        type: "bool"
+      headscale_headplane_config:
+        type: "dict"
+        required: true
+      headscale_headplane_config_private:
+        type: "dict"
         required: false
-        default: false
+        default: {}

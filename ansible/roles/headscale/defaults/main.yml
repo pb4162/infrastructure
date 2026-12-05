@@ -1,3 +1,6 @@
 ---
+headscale_port: 8081
+headscale_grpc_port: 9090
+headscale_headplane_port: 8082
 headscale_config_private: {}
-headscale_ui_cleanup: false
+headscale_headplane_config_private: {}
