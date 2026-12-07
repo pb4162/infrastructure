@@ -35,7 +35,7 @@ spec:
     image:
       registry: registry.pb4162.dev
       repository: pb/headlamp
-      tag: "v0.45.0-pb3"
+      tag: "v0.46.0-pb4"
     config:
       oidc:
         secret:
