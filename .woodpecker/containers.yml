@@ -1,0 +1,37 @@
+when:
+  - event: push
+    branch: main
+    path:
+      include:
+        - containers/**
+      exclude:
+        - containers/*.md
+
+depends_on:
+  - name: ci-tools
+    optional: true
+
+clone:
+  git:
+    image: woodpeckerci/plugin-git
+    settings:
+      depth: 0
+      partial: false
+      tags: true
+
+steps:
+  - name: app-token
+    image: ghcr.io/yyewolf/woodpecker-plugins/github-app-token:1.2.4
+    settings:
+      github_app_id:
+        from_secret: pb_bot_github_app_id
+      github_installation_id:
+        from_secret: pb_bot_github_installation_id
+      github_private_key_pem:
+        from_secret: pb_bot_github_private_key_pem
+      output_file: .github_token
+  - name: containers
+    image: registry.pb4162.dev/pb/ci-tools:latest
+    commands:
+      - git config --global --add safe.directory '$CI_WORKSPACE'
+      - python /scripts/containers.py
