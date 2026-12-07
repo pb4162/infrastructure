@@ -1,0 +1,45 @@
+variables:
+  logins: &logins
+    - registry: https://registry.pb4162.dev
+      username: pb
+      password:
+        from_secret: private_registry_password
+  platforms: &platforms linux/amd64,linux/arm64
+
+when:
+  - event: tag
+    ref: refs/tags/containers/*/*-pb*
+
+steps:
+  - name: parse-tag
+    image: bash:5.3.20
+    commands:
+      - |
+        bash << 'EOF'
+        echo "Parsing git tag: ${CI_COMMIT_TAG}"
+
+        if [[ "$CI_COMMIT_TAG" =~ ^containers/(.+)/((.+)-pb([0-9]+))$ ]]; then
+          export CONTAINER_NAME="$${BASH_REMATCH[1]}"
+          export CONTAINER_VERSION="$${BASH_REMATCH[2]}"
+          echo "Got container name: $${CONTAINER_NAME}"
+          echo "Got container version: $${CONTAINER_VERSION}"
+          echo "CONTAINER_NAME=$${CONTAINER_NAME}" >> .env
+          echo "CONTAINER_VERSION=$${CONTAINER_VERSION}" >> .env
+        else
+          echo "Error: Regex did not match git tag"
+          exit 1
+        fi
+        EOF
+  - name: build-push
+    image: woodpeckerci/plugin-docker-buildx:6.1.2
+    environment:
+      PLUGIN_LOGINS: *logins
+      PLUGIN_PLATFORMS: *platforms
+    commands:
+      - |
+        source .env
+        export PLUGIN_REPO="registry.pb4162.dev/pb/$${CONTAINER_NAME}"
+        export PLUGIN_DOCKERFILE="containers/$${CONTAINER_NAME}/Dockerfile"
+        export PLUGIN_CONTEXT="containers/$${CONTAINER_NAME}"
+        export PLUGIN_TAG="$${CONTAINER_VERSION}"
+      - /usr/local/bin/dockerd-entrypoint.sh plugin-docker-buildx
