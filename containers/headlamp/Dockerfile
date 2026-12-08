@@ -1,7 +1,7 @@
 FROM ghcr.io/headlamp-k8s/headlamp-plugin-flux:v0.7.0 AS plugin-src
 
 # main
-FROM ghcr.io/headlamp-k8s/headlamp:v0.45.0 AS base
+FROM ghcr.io/headlamp-k8s/headlamp:v0.46.0 AS base
 
 USER root
 
