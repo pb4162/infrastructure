@@ -25,6 +25,7 @@ spec:
               repository: dxflrs/garage
               tag: v2.6.0
             env:
+              RUST_LOG: garage=warn
               GARAGE_RPC_SECRET:
                 valueFrom:
                   secretKeyRef:

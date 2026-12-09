@@ -48,6 +48,8 @@ spec:
         whenDeleted: Retain
         enableStatefulSetRecreationForSizeChange: true
     loki:
+      server:
+        log_level: warn
       runtimeConfig:
         overrides:
           fake:
