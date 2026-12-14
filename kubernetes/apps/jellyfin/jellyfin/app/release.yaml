@@ -38,6 +38,11 @@ spec:
       env:
         - name: "DOTNET_USE_POLLING_FILE_WATCHER"
           value: "true"
+        - name: TZ
+          valueFrom:
+            secretKeyRef:
+              name: cluster-secrets
+              key: TIMEZONE
     persistence:
       config:
         enabled: true
