@@ -18,7 +18,7 @@ spec:
       type: Recreate
     image:
       repository: registry.pb4162.dev/pb/jellyfin
-      tag: 10.11.11-pb1
+      tag: 12.4-pb3
     resources:
       limits:
         memory: 4Gi
