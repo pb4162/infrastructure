@@ -1,6 +1,6 @@
 ---
 # renovate: datasource=docker depName=traefik
-traefik_version: v3.8.1
+traefik_version: v3.8.2
 
 traefik_static_config:
   api:
