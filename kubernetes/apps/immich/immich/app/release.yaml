@@ -67,7 +67,7 @@ spec:
             main:
               image:
                 repository: ghcr.io/immich-app/immich-server
-                tag: v3.3.6
+                tag: v3.4.2
       persistence:
         nextcloud:
           existingClaim: nextcloud
@@ -96,7 +96,7 @@ spec:
             main:
               image:
                 repository: ghcr.io/immich-app/immich-machine-learning
-                tag: v3.3.6-openvino
+                tag: v3.4.1-openvino
       persistence:
         cache:
           enabled: true
