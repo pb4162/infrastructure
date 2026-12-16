@@ -46,7 +46,7 @@
     - not (item.inhibit_restart | default(false))
 
 - name: Create app containers (docker)
-  community.docker.docker_container: "{{ item | combine({'restart_policy': 'unless-stopped'}) }}"
+  community.docker.docker_container: "{{ {'restart_policy': 'unless-stopped'} | combine(item) }}"
   loop: "{{ app_containers }}"
   loop_control:
     label: "{{ item.name }}"
