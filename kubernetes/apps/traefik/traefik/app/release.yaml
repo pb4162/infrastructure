@@ -20,7 +20,7 @@ spec:
     image:
       registry: registry.pb4162.dev
       repository: pb/traefik
-      tag: v3.8.1-pb7
+      tag: v3.8.2-pb10
     api:
       disableDashboardAd: true
     deployment:
