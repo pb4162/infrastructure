@@ -11,6 +11,14 @@
     {
       "matchPackageNames": ["/longhorn\/cli/", "/longhorn/"],
       "groupName": "longhorn"
+    },
+    {
+      "matchPackageNames": ["/cdi-cr/", "/cdi-operator/"],
+      "groupName": "cdi"
+    },
+    {
+      "matchPackageNames": ["/kubevirt-cr/", "/kubevirt-operator/"],
+      "groupName": "kubevirt"
     }
   ]
 }
