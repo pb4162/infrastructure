@@ -25,6 +25,7 @@ k3s_master_config:
     - election-timeout: 2500
     - snapshot-count: 100000
     - auto-compaction-retention: 3
+  nonroot-devices: true
 
 k3s_registry_config:
   mirrors:
