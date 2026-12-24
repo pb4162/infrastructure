@@ -3,7 +3,7 @@ FROM ghcr.io/headlamp-k8s/headlamp-plugin-flux:v0.7.0 AS plugin-flux-src
 FROM ghcr.io/naval-group/headlamp-kubevirt:0.3.1 AS plugin-kubevirt-src
 
 # main
-FROM ghcr.io/headlamp-k8s/headlamp:v0.46.0 AS base
+FROM ghcr.io/headlamp-k8s/headlamp:v0.47.0 AS base
 
 USER root
 
