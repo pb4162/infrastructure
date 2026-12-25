@@ -1,3 +1,3 @@
 ---
 # renovate: datasource=github-releases depName=strongtz/i915-sriov-dkms
-sriov_dkms_version: 2026.09.16
+sriov_dkms_version: 2026.11.26
