@@ -28,7 +28,7 @@ spec:
           main:
             image:
               repository: ghcr.io/nextcloud-releases/aio-talk-recording
-              tag: "20261202_125732"
+              tag: "20261218_164617"
             env:
               NC_DOMAIN: nextcloud.${ROOT_DOMAIN}
               RECORDING_SECRET:
