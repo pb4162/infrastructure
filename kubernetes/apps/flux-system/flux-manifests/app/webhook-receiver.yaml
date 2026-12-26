@@ -16,4 +16,4 @@ spec:
     - kind: GitRepository
       name: secrets
     - kind: GitRepository
-      name: private
+      name: infrastructure-private
