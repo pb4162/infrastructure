@@ -1,4 +1,4 @@
-FROM traefik:v3.8.2
+FROM traefik:v3.8.3
 
 ARG PLUGIN_MODULE=github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
 ARG PLUGIN_GIT_REPO=https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin.git
