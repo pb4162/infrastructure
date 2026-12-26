@@ -4,4 +4,4 @@ metadata:
   name: vmware-tanzu
   namespace: velero
 spec:
-  url: https://vmware-tanzu.github.io/helm-charts
+  url: https://velero-io.github.io/helm-chart/
