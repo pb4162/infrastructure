@@ -22,7 +22,7 @@ spec:
           main:
             image:
               repository: binwiederhier/ntfy
-              tag: v2.38
+              tag: v2.39
             args:
               - "serve"
     service:
