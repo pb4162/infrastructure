@@ -34,6 +34,12 @@ spec:
       autoCleanupSnapshotWhenDeleteBackup: true
       autoCleanupSnapshotAfterOnDemandBackupCompleted: true
       snapshotHeavyTaskConcurrentLimit: 2
+      autoSalvage: true
+      nodeDrainPolicy: allow-if-replica-is-stopped
+      concurrentReplicaRebuildPerNodeLimit: 1
+      rebuildConcurrentSyncLimit: 1
+      concurrentVolumeBackupRestorePerNodeLimit: 2
+      allowCollectingLonghornUsageMetrics: false
     persistence:
       defaultClassReplicaCount: 2
       reclaimPolicy: Retain
