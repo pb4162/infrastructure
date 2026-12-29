@@ -2,4 +2,6 @@
 borgmatic_config:
   sqlite_databases:
     - name: headscale
-      path: /var/db/headscale/db.sqlite
+      path: "{{ (docker_data_dir, 'headscale/server/data/db.sqlite') | path_join }}"
+    - name: headplane
+      path: "{{ (docker_data_dir, 'headscale/webui/data/hp_persist.db') | path_join }}"
