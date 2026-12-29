@@ -28,6 +28,9 @@ spec:
         owner: nextcloud
         secret:
           name: cnpg-nextcloud-password
+      resources:
+        limits:
+          memory: 2Gi
       storage:
         size: 10Gi
       walStorage:
