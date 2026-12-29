@@ -7,9 +7,13 @@ crowdsec_hub_items:
     type: parser
   - name: crowdsecurity/syslog-logs
     type: parser
+  - name: crowdsecurity/nginx
+    type: collection
   - name: crowdsecurity/sshd
     type: collection
-  - name: crowdsecurity/openbsd
+  - name: crowdsecurity/appsec-virtual-patching
+    type: collection
+  - name: crowdsecurity/appsec-generic-rules
     type: collection
 crowdsec_acquisitions:
   sshd:
