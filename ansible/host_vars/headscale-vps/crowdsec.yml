@@ -15,10 +15,3 @@ crowdsec_hub_items:
     type: collection
   - name: crowdsecurity/appsec-generic-rules
     type: collection
-crowdsec_acquisitions:
-  sshd:
-    source: file
-    filenames:
-      - /var/log/authlog
-    labels:
-      type: syslog
