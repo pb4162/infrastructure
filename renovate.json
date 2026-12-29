@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     ":dependencyDashboard",
+    "docker:pinDigests",
     "github>pb4162/infrastructure//renovate/kubernetes.json",
     "github>pb4162/infrastructure//renovate/limits.json",
     "github>pb4162/infrastructure//renovate/groups.json",
