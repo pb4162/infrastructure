@@ -27,7 +27,7 @@ spec:
               MEMORY: 4G
               EULA: TRUE
               TYPE: FABRIC
-              VERSION: 1.21.11
+              VERSION: 1.21.1
               MOTD: "Gotta catch 'em all!"
               PACKWIZ_URL: https://raw.githubusercontent.com/pb4162/mc-modpacks/refs/heads/main/modpacks/cobblemon/pack.toml
               # TODO:
