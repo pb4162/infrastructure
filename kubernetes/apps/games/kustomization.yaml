@@ -6,3 +6,4 @@ components:
 resources:
   - ./namespace.yaml
   - ./pkvault/ks.yaml
+  - ./cobblemon/ks.yaml

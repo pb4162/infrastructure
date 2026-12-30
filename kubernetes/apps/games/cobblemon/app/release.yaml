@@ -1,0 +1,68 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cobblemon
+  namespace: games
+spec:
+  chart:
+    spec:
+      chart: app-template
+      version: 5.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s
+        namespace: flux-system
+      interval: 5m
+  releaseName: cobblemon
+  values:
+    controllers:
+      main:
+        enabled: true
+        containers:
+          main:
+            image:
+              repository: itzg/minecraft-server
+              tag: java21
+            env:
+              MEMORY: 4G
+              EULA: TRUE
+              TYPE: FABRIC
+              VERSION: 1.21.11
+              MOTD: "Gotta catch 'em all!"
+              PACKWIZ_URL: https://raw.githubusercontent.com/pb4162/mc-modpacks/refs/heads/main/modpacks/cobblemon/pack.toml
+              # TODO:
+              # ICON: 
+              TZ:
+                valueFrom:
+                  secretKeyRef:
+                    name: cluster-secrets
+                    key: TIMEZONE
+            resources:
+              limits:
+                memory: 6Gi
+    service:
+      main:
+        enabled: true
+        controller: main
+        type: LoadBalancer
+        loadBalancerIP: ${MINECRAFT_COBBLEMON_IP}
+        ports:
+          java:
+            enabled: true
+            port: 25565
+            targetPort: 25565
+            protocol: TCP
+          voice:
+            enabled: true
+            port: 24454
+            targetPort: 24454
+            protocol: UDP
+    persistence:
+      data:
+        enabled: true
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        size: 64Gi
+        globalMounts:
+          - path: /data
+            readOnly: false
