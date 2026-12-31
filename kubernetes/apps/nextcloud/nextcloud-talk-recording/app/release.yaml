@@ -81,7 +81,7 @@ spec:
         storageClass: longhorn
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
-        size: 100Gi
+        size: 40Gi
         retain: true
         globalMounts:
           - path: /tmp
