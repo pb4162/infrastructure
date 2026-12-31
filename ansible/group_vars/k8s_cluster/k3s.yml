@@ -21,8 +21,8 @@ k3s_master_config:
   flannel-backend: wireguard-native
   log: warning
   etcd-arg:
-    - heartbeat-interval: 250
-    - election-timeout: 2500
+    - heartbeat-interval: 500
+    - election-timeout: 5000
     - snapshot-count: 100000
     - auto-compaction-retention: 3
   nonroot-devices: true
