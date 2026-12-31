@@ -22,7 +22,7 @@ spec:
           main:
             image:
               repository: ghcr.io/tale/headplane
-              tag: 0.8.3
+              tag: 0.8.4
     service:
       main:
         enabled: true
