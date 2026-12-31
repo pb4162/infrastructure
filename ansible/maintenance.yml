@@ -31,3 +31,12 @@
         system: true
         system_all: true
         system_volumes: true
+
+- name: Do container image pruning on k8s nodes
+  hosts: k8s_cluster
+  become: true
+  tags: [k8s, containers]
+
+  tasks:
+    - name: Prune container images with crictl
+      ansible.builtin.command: crictl rmi --prune
